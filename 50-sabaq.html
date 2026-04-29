@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* Tiykarǵı oratpa blok */
+        .main-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 600px;
+            margin: 50px auto;
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        /* Skroll konteyneri */
+        .scroll-area {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Bir qatarda 2 dana */
+            gap: 20px;
+            height: 450px;
+            overflow-y: auto;
+            padding-right: 10px;
+            scroll-behavior: smooth;
+            flex-grow: 1;
+        }
+        /* Tuwrı tórtmúyeshli konteynerler */
+        .card {
+            background-color: #34495e;
+            color: white;
+            /* Tuwrı tórtmúyesh forma */
+            aspect-ratio: 16 / 9; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            /* Múyeshleriniń iyelgeni (egelgeni) */
+            border-radius: 20px;    
+            border: 2px solid #2c3e50;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.03);
+        }
+        /* Oń táreptegi basqarıw tūymeleri */
+        .scroll-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%; /* Tūymeler dóńgelek */
+            border: none;
+            background-color: #e74c3c;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .nav-btn:active {
+            background-color: #c0392b;
+        }
+        /* Skrollbardı jasırıw yamasa dizayn beriw (optional) */
+        .scroll-area::-webkit-scrollbar {
+            width: 5px;
+        }
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="main-wrapper">
+    <div class="scroll-area" id="scrollContainer">
+        <div class="card">1</div>
+        <div class="card">2</div>
+        <div class="card">3</div>
+        <div class="card" style="background-color: #c0392b;">4</div>
+        <div class="card">5</div>
+        <div class="card">6</div>
+        <div class="card">7</div>
+        <div class="card">8</div>
+        <div class="card">9</div>
+        <div class="card">10</div>
+        <div class="card">11</div>
+        <div class="card">12</div>
+    </div>
+    <div class="scroll-nav">
+        <button class="nav-btn" onclick="goUp()">▲</button>
+        <button class="nav-btn" onclick="goDown()">▼</button>
+    </div>
+</div>
+<script>
+    const el = document.getElementById('scrollContainer');
+    function goUp() {
+        el.scrollTop -= 180; 
+    }
+    function goDown() {
+        el.scrollTop += 180;
+    }
+</script>
+</body>
+</html>
